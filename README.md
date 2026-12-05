@@ -20,7 +20,7 @@ Requires Node.js 22.12 or newer.
 
 ## Data source
 
-No external API or backend is used. Bundled categories and sample transactions are provided in `src/data/`. The current app does not yet load the sample transactions or persist user data in `localStorage`.
+No external API or backend is used. Bundled categories and sample transactions are provided in `src/data/`; the app initializes the seed transactions in browser `localStorage`. Transaction entry and storage-error notices are not yet available in the interface.
 
 ## Known limitations
 

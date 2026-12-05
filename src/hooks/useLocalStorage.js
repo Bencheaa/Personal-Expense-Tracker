@@ -28,6 +28,7 @@ export default function useLocalStorage(key, initialValue) {
 
       const result = writeJson(key, value);
       setState({ value, isLoading: false, error: result.error });
+      return result;
     },
     [key],
   );
