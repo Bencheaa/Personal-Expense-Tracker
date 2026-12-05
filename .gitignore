@@ -1,28 +1,9 @@
 # Dependencies
 node_modules/
 
-# Expo
-.bundle/
-.expo/
-.expo-shared/
+# Vite
 dist/
-web-build/
-expo-env.d.ts
-
-# Native
-.kotlin/
-*.orig.*
-*.jks
-*.p8
-*.p12
-*.key
-*.mobileprovision
-*.xcuserstate
-*.xcworkspace/xcuserdata/
-*.xcodeproj/xcuserdata/
-
-# Metro
-.metro-health-check*
+.vite/
 
 # Environment files and secrets
 .env
@@ -35,8 +16,8 @@ npm-debug.*
 yarn-debug.*
 yarn-error.*
 
-# TypeScript
-*.tsbuildinfo
+# Test output
+coverage/
 
 # Editor and operating system files
 .DS_Store
@@ -44,7 +25,3 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
-
-# Generated native folders
-/ios
-/android

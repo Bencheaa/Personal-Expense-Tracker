@@ -146,4 +146,90 @@ The project targets university students, freelancers, and everyday individuals w
 ## 7. Interface plan
 
 ### Desktop Layout (`>= 900px`)
-- **Top Bar (`AppBar`):** Displays the **Punguta cu 2 bani** brand wordmark on the left, horizontal navigation links (**Dashboard**, **Transactions**, **Monthly Summary**) in the center, and a
+- **Top Bar (`AppBar`):** Displays the **Punguta cu 2 bani** brand wordmark on the left, horizontal navigation links (**Dashboard**, **Transactions**, **Monthly Summary**) in the center, and a prominent **+ Add Transaction** action on the right.
+- **Dashboard:** Uses a responsive grid of three `StatCard`s, followed by a two-column category and recent-transaction area. On narrower screens these sections stack in reading order.
+- **Ledger:** Places filters above the result count and transaction list. On desktop, rows use a semantic MUI `Table`; on mobile, each transaction becomes a labelled `Card` with the same details and actions.
+
+### Mobile Layout (`< 900px`)
+- Use a compact `AppBar` with a menu button that opens a labelled navigation `Drawer`; close it after route navigation.
+- Stack KPI cards and summary sections in one column, keep form controls full-width, and avoid horizontal page scrolling.
+- Keep transaction actions reachable by keyboard and touch, with clear labels rather than icon-only controls.
+
+### Early Wireframes
+
+```text
+Desktop
++------------------------------------------------------------------+
+| Punguta cu 2 bani   Dashboard  Transactions  Summary   + Add     |
++------------------------------------------------------------------+
+| Net Balance       Total Income       Total Expenses              |
+| Category breakdown                     Recent transactions        |
++------------------------------------------------------------------+
+
+Mobile
++----------------------------------+
+| [Menu] Punguta cu 2 bani   [+]   |
++----------------------------------+
+| Net Balance                      |
+| Total Income                     |
+| Total Expenses                   |
+| Category breakdown               |
+| Recent transactions              |
++----------------------------------+
+```
+
+### Planned Material UI Building Blocks
+- `ThemeProvider` and `CssBaseline` establish the warm paper-and-ink visual system, with spacing and responsive breakpoints shared across routes.
+- `AppBar`, `Toolbar`, `Drawer`, `Container`, `Grid`/`Stack`, `Card`, and `Paper` form the responsive shell and content hierarchy.
+- `TextField`, `Select`, `FormControl`, `InputLabel`, `FormHelperText`, and `ToggleButtonGroup` provide labelled, controlled forms and filters.
+- `Table`/`TableContainer`, `LinearProgress`, `Dialog`, `Alert`, `Snackbar`, and `CircularProgress` support the ledger, summaries, confirmations, and feedback states.
+
+---
+
+## 8. Accessibility plan
+- Use semantic landmarks, one clear page-level heading per route, and a skip link to the main content.
+- Give every form field a persistent label; associate validation messages with the relevant input and announce submission errors accessibly.
+- Ensure all navigation, form, table, menu, and dialog actions work with a keyboard. Return focus to the triggering control when a dialog closes.
+- Use visible focus styles and accessible names for icon buttons. Do not rely on color alone to distinguish income from expenses; include text and polarity signs.
+- Check text and interactive-state contrast against WCAG AA targets, and provide meaningful labels for progress indicators and status messages.
+- Respect reduced-motion preferences and verify the layout at narrow viewport widths and browser zoom.
+
+---
+
+## 9. Testing plan
+- Unit-test validation for trimmed titles, decimal precision, amount limits, real calendar dates, notes limits, and category/type mismatches.
+- Unit-test pure calculations for empty data, cent-accurate totals, month/category grouping, combined filters, sorting, and zero-expense percentages.
+- Unit-test reducer actions for immutable add, update, delete, initialization, and demo reset behavior, including unknown IDs.
+- Exercise the main browser journeys: first-visit seed data, create/edit/delete, persistence after reload, empty-ledger behavior, and reset confirmation.
+- Verify combined month/category/type/search filters, clearing filters, unknown transaction IDs, and all five routes including the not-found page.
+- Check loading, storage-error, empty, success, and error feedback; run the production build and check desktop/mobile layouts and keyboard use.
+
+---
+
+## 10. Task breakdown
+
+The sequence below is split into 13 bounded, reviewable checkpoints. They are intended to support the user's step-by-step development and commit history; the user decides when to create commits. No commits are made as part of this plan.
+
+1. Complete and review this project plan before implementation.
+2. Replace the Expo starter with a Vite React web scaffold and browser scripts.
+3. Add React Router, the MUI theme, and the shared responsive application shell.
+4. Define transaction/category data and add bundled categories and seed transactions.
+5. Implement the storage service and reusable local-storage hook.
+6. Add the immutable transactions reducer and shared Context, including loading and storage errors.
+7. Implement transaction validation and the controlled create/edit form.
+8. Build the dashboard cards, category breakdown, and recent transactions.
+9. Build the transaction ledger, responsive table/cards, and combined filters.
+10. Add transaction detail, editing, deletion confirmation, and missing-ID feedback.
+11. Add monthly summaries, category shares, CSV export, and demo-data reset.
+12. Check responsive behavior, accessibility, empty/error/success states, and focused tests.
+13. Complete README instructions, capture desktop/mobile evidence, verify the production build, and compare the finished app with this plan.
+
+---
+
+## 11. Changes during development
+Keep this section append-only. Record a decision here when implementation differs materially from the initial idea, scope, data model, or interface plan, with a short reason. No implementation changes have been recorded yet.
+
+---
+
+## 12. Completion evidence
+At completion, add or link desktop and mobile screenshots and briefly compare the final routes, user journey, visual layout, and implemented features against the plan above. Identify any deferred requirements or known limitations honestly. Evidence is pending implementation.
