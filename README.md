@@ -20,8 +20,8 @@ Requires Node.js 22.12 or newer.
 
 ## Data source
 
-No external API or backend is used. Bundled categories and sample transactions are provided in `src/data/`; the app initializes the seed transactions in browser `localStorage`. Transaction entry and storage-error notices are not yet available in the interface.
+No external API or backend is used. Bundled categories and sample transactions are provided in `src/data/`; the app initializes the seed transactions in browser `localStorage`. New transactions can be added through the dialog; the ledger, editing, filtering, and summaries are not implemented yet.
 
 ## Known limitations
 
-Adding, editing, filtering, and summarizing transactions will be implemented in later development steps. No environment variables are required.
+Editing, filtering, and summarizing transactions will be implemented in later development steps. No environment variables are required.

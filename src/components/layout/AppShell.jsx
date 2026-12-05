@@ -1,27 +1,39 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import {
+  AddRounded,
   BarChartRounded,
   DashboardRounded,
   MenuRounded,
   ReceiptLongRounded,
 } from '@mui/icons-material';
 import {
+  Alert,
   AppBar,
   Box,
   Button,
+  CircularProgress,
   Container,
+  Dialog,
+  DialogContent,
+  DialogTitle,
   Drawer,
   IconButton,
   List,
   ListItemButton,
   ListItemIcon,
   ListItemText,
+  Snackbar,
   Toolbar,
   Typography,
   useMediaQuery,
   useTheme,
 } from '@mui/material';
 import { Link as RouterLink, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { useTransactions } from '../../context/TransactionsContext.jsx';
+
+const TransactionForm = lazy(
+  () => import('../transactions/TransactionForm.jsx'),
+);
 
 const navigation = [
   { label: 'Dashboard', to: '/', Icon: DashboardRounded },
@@ -89,10 +101,27 @@ function MobileNavigation({ onNavigate }) {
 
 export default function AppShell() {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [addDialogOpen, setAddDialogOpen] = useState(false);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const {
+    addTransaction,
+    clearToast,
+    showToast,
+    storageError,
+    toast,
+  } = useTransactions();
 
   const closeDrawer = () => setDrawerOpen(false);
+  const handleAddTransaction = (values) => {
+    addTransaction({
+      ...values,
+      id: `tx-${crypto.randomUUID()}`,
+      createdAt: new Date().toISOString(),
+    });
+    setAddDialogOpen(false);
+    showToast('Transaction added.');
+  };
 
   return (
     <>
@@ -144,6 +173,14 @@ export default function AppShell() {
             Punguta cu 2 bani
           </Typography>
           {!isMobile && <DesktopNavigation />}
+          <Button
+            variant="contained"
+            startIcon={!isMobile ? <AddRounded /> : undefined}
+            aria-label="Add transaction"
+            onClick={() => setAddDialogOpen(true)}
+          >
+            {isMobile ? <AddRounded /> : 'Add transaction'}
+          </Button>
         </Toolbar>
       </AppBar>
       <Drawer
@@ -165,8 +202,58 @@ export default function AppShell() {
         maxWidth="lg"
         sx={{ py: { xs: 4, md: 6 }, minHeight: 'calc(100vh - 64px)' }}
       >
+        {storageError && (
+          <Alert severity="warning" sx={{ mb: 3 }}>
+            Could not save transaction data to this browser. Changes are only
+            available for this session. {storageError.message}
+          </Alert>
+        )}
         <Outlet />
       </Container>
+      <Dialog
+        open={addDialogOpen}
+        onClose={() => setAddDialogOpen(false)}
+        fullWidth
+        maxWidth="sm"
+        aria-labelledby="add-transaction-title"
+      >
+        <DialogTitle id="add-transaction-title">Add transaction</DialogTitle>
+        <DialogContent dividers>
+          {addDialogOpen && (
+            <Suspense
+              fallback={
+                <CircularProgress aria-label="Loading transaction form" />
+              }
+            >
+              <TransactionForm
+                onSubmit={handleAddTransaction}
+                onCancel={() => setAddDialogOpen(false)}
+              />
+            </Suspense>
+          )}
+        </DialogContent>
+      </Dialog>
+      <Snackbar
+        open={Boolean(toast)}
+        autoHideDuration={5000}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+        onClose={(_, reason) => {
+          if (reason !== 'clickaway') {
+            clearToast();
+          }
+        }}
+      >
+        {toast && (
+          <Alert
+            severity={toast.severity}
+            variant="filled"
+            onClose={clearToast}
+            sx={{ width: '100%' }}
+          >
+            {toast.message}
+          </Alert>
+        )}
+      </Snackbar>
     </>
   );
 }
