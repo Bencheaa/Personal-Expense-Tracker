@@ -1,13 +1,31 @@
+import { CssBaseline, ThemeProvider } from '@mui/material';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import AppShell from './components/layout/AppShell.jsx';
+import DashboardPage from './pages/DashboardPage.jsx';
+import MonthlySummaryPage from './pages/MonthlySummaryPage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
+import TransactionDetailPage from './pages/TransactionDetailPage.jsx';
+import TransactionsPage from './pages/TransactionsPage.jsx';
+import theme from './theme.js';
+
 export default function App() {
   return (
-    <main className="welcome">
-      <p className="eyebrow">Your money, clearly accounted for</p>
-      <h1>Punguta cu 2 bani</h1>
-      <p className="intro">
-        A private place to record income and expenses and see where your money
-        goes.
-      </p>
-      <p className="status">The tracker is being built. Check back soon.</p>
-    </main>
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <BrowserRouter>
+        <Routes>
+          <Route element={<AppShell />}>
+            <Route index element={<DashboardPage />} />
+            <Route path="transactions" element={<TransactionsPage />} />
+            <Route
+              path="transactions/:id"
+              element={<TransactionDetailPage />}
+            />
+            <Route path="summary" element={<MonthlySummaryPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </ThemeProvider>
   );
 }

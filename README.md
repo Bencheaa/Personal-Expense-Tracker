@@ -2,7 +2,7 @@
 
 A private, browser-based personal expense tracker for recording income and expenses and understanding monthly spending.
 
-The repository is being developed in small steps. At this stage it contains the Vite and React web foundation; transaction management and reporting are not implemented yet.
+The repository is being developed in small steps. The current version has a responsive Material UI shell, navigation for the planned routes, and a not-found page. Transaction management, filtering, and reporting are not implemented yet.
 
 ## Setup
 
@@ -24,4 +24,4 @@ No external API or backend is used. The planned application will use bundled sam
 
 ## Known limitations
 
-The current version is a web scaffold only. Adding, editing, filtering, and summarizing transactions will be implemented in later development steps. No environment variables are required.
+Adding, editing, filtering, and summarizing transactions will be implemented in later development steps. No environment variables are required.
