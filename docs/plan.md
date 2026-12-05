@@ -227,7 +227,9 @@ The sequence below is split into 13 bounded, reviewable checkpoints. They are in
 ---
 
 ## 11. Changes during development
-Keep this section append-only. Record a decision here when implementation differs materially from the initial idea, scope, data model, or interface plan, with a short reason. No implementation changes have been recorded yet.
+Keep this section append-only. Record a decision here when implementation differs materially from the initial idea, scope, data model, or interface plan, with a short reason.
+
+- Automated tests were removed at the user's request. The project brief requires a testing plan but does not require an automated test suite; planned behaviors will be checked manually during implementation.
 
 ---
 
