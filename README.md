@@ -20,7 +20,7 @@ Requires Node.js 22.12 or newer.
 
 ## Data source
 
-No external API or backend is used. The planned application will use bundled sample data and browser `localStorage`; these features are not available in the current scaffold.
+No external API or backend is used. Bundled categories and sample transactions are provided in `src/data/`. The current app does not yet load the sample transactions or persist user data in `localStorage`.
 
 ## Known limitations
 

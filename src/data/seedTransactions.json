@@ -1,0 +1,142 @@
+[
+  {
+    "id": "tx-01",
+    "title": "Monthly Stipend",
+    "amount": 1450,
+    "type": "income",
+    "categoryId": "salary",
+    "date": "2026-11-01",
+    "notes": "University research stipend",
+    "createdAt": "2026-11-01T09:00:00.000Z"
+  },
+  {
+    "id": "tx-02",
+    "title": "November Rent",
+    "amount": 650,
+    "type": "expense",
+    "categoryId": "housing",
+    "date": "2026-11-02",
+    "notes": "Monthly apartment rent",
+    "createdAt": "2026-11-02T08:30:00.000Z"
+  },
+  {
+    "id": "tx-03",
+    "title": "Weekly Groceries",
+    "amount": 54.8,
+    "type": "expense",
+    "categoryId": "food",
+    "date": "2026-11-05",
+    "notes": "Produce and pantry staples",
+    "createdAt": "2026-11-05T17:30:00.000Z"
+  },
+  {
+    "id": "tx-04",
+    "title": "Monthly Transit Pass",
+    "amount": 42.5,
+    "type": "expense",
+    "categoryId": "transport",
+    "date": "2026-11-06",
+    "notes": "City bus and metro pass",
+    "createdAt": "2026-11-06T09:15:00.000Z"
+  },
+  {
+    "id": "tx-05",
+    "title": "Electricity and Internet",
+    "amount": 86.2,
+    "type": "expense",
+    "categoryId": "utilities",
+    "date": "2026-11-10",
+    "notes": "Monthly household bills",
+    "createdAt": "2026-11-10T12:00:00.000Z"
+  },
+  {
+    "id": "tx-06",
+    "title": "Website Design Project",
+    "amount": 280,
+    "type": "income",
+    "categoryId": "freelance",
+    "date": "2026-11-14",
+    "notes": "Completed a small freelance design project",
+    "createdAt": "2026-11-14T16:45:00.000Z"
+  },
+  {
+    "id": "tx-07",
+    "title": "Pharmacy",
+    "amount": 18.75,
+    "type": "expense",
+    "categoryId": "health",
+    "date": "2026-11-18",
+    "notes": "Personal care essentials",
+    "createdAt": "2026-11-18T11:20:00.000Z"
+  },
+  {
+    "id": "tx-08",
+    "title": "Monthly Stipend",
+    "amount": 1450,
+    "type": "income",
+    "categoryId": "salary",
+    "date": "2026-10-01",
+    "notes": "University research stipend",
+    "createdAt": "2026-10-01T09:00:00.000Z"
+  },
+  {
+    "id": "tx-09",
+    "title": "October Rent",
+    "amount": 650,
+    "type": "expense",
+    "categoryId": "housing",
+    "date": "2026-10-02",
+    "notes": "Monthly apartment rent",
+    "createdAt": "2026-10-02T08:30:00.000Z"
+  },
+  {
+    "id": "tx-10",
+    "title": "Market Shopping",
+    "amount": 67.35,
+    "type": "expense",
+    "categoryId": "food",
+    "date": "2026-10-04",
+    "notes": "Groceries and fresh produce",
+    "createdAt": "2026-10-04T17:00:00.000Z"
+  },
+  {
+    "id": "tx-11",
+    "title": "Music Subscription",
+    "amount": 15.99,
+    "type": "expense",
+    "categoryId": "entertainment",
+    "date": "2026-10-06",
+    "notes": "Monthly music streaming plan",
+    "createdAt": "2026-10-06T10:00:00.000Z"
+  },
+  {
+    "id": "tx-12",
+    "title": "Illustration Commission",
+    "amount": 425,
+    "type": "income",
+    "categoryId": "freelance",
+    "date": "2026-10-09",
+    "notes": "Illustration work for a local project",
+    "createdAt": "2026-10-09T15:40:00.000Z"
+  },
+  {
+    "id": "tx-13",
+    "title": "Winter Coat",
+    "amount": 94.5,
+    "type": "expense",
+    "categoryId": "shopping",
+    "date": "2026-10-12",
+    "notes": "Warm coat for winter",
+    "createdAt": "2026-10-12T13:10:00.000Z"
+  },
+  {
+    "id": "tx-14",
+    "title": "Birthday Gift",
+    "amount": 60,
+    "type": "income",
+    "categoryId": "gifts",
+    "date": "2026-10-15",
+    "notes": "Birthday present from family",
+    "createdAt": "2026-10-15T12:30:00.000Z"
+  }
+]

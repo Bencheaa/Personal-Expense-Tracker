@@ -1,0 +1,74 @@
+[
+  {
+    "id": "salary",
+    "name": "Salary & Stipend",
+    "type": "income",
+    "color": "#285A3D"
+  },
+  {
+    "id": "freelance",
+    "name": "Freelance",
+    "type": "income",
+    "color": "#325C8A"
+  },
+  {
+    "id": "gifts",
+    "name": "Gifts",
+    "type": "income",
+    "color": "#76508E"
+  },
+  {
+    "id": "other-income",
+    "name": "Other Income",
+    "type": "income",
+    "color": "#52616B"
+  },
+  {
+    "id": "housing",
+    "name": "Housing",
+    "type": "expense",
+    "color": "#7B4B2A"
+  },
+  {
+    "id": "food",
+    "name": "Groceries & Dining",
+    "type": "expense",
+    "color": "#A1411E"
+  },
+  {
+    "id": "transport",
+    "name": "Transport",
+    "type": "expense",
+    "color": "#315D72"
+  },
+  {
+    "id": "utilities",
+    "name": "Utilities",
+    "type": "expense",
+    "color": "#805A20"
+  },
+  {
+    "id": "entertainment",
+    "name": "Entertainment",
+    "type": "expense",
+    "color": "#773E58"
+  },
+  {
+    "id": "health",
+    "name": "Health",
+    "type": "expense",
+    "color": "#276552"
+  },
+  {
+    "id": "shopping",
+    "name": "Shopping",
+    "type": "expense",
+    "color": "#55528A"
+  },
+  {
+    "id": "other-expense",
+    "name": "Other Expense",
+    "type": "expense",
+    "color": "#515A5F"
+  }
+]
