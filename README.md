@@ -2,7 +2,7 @@
 
 A private, browser-based personal expense tracker for recording income and expenses and understanding monthly spending.
 
-The repository is being developed in small steps. The current version has a responsive Material UI shell, navigation for the planned routes, and a not-found page. Transaction management, filtering, and reporting are not implemented yet.
+The repository is being developed in small steps. The dashboard and transaction creation are implemented inside the responsive Material UI shell. The transaction ledger, editing, filtering, and monthly summary are still in progress.
 
 ## Setup
 
@@ -20,7 +20,7 @@ Requires Node.js 22.12 or newer.
 
 ## Data source
 
-No external API or backend is used. Bundled categories and sample transactions are provided in `src/data/`; the app initializes the seed transactions in browser `localStorage`. New transactions can be added through the dialog; the ledger, editing, filtering, and summaries are not implemented yet.
+No external API or backend is used. Bundled categories and sample transactions are provided in `src/data/`; the app initializes the seed transactions in browser `localStorage`. Amounts are displayed in RON. The dashboard and transaction creation are available; the ledger, editing, filtering, and monthly summaries are not implemented yet.
 
 ## Known limitations
 

@@ -147,7 +147,12 @@ export default function AppShell() {
         elevation={0}
         sx={{ borderBottom: 1, borderColor: 'divider' }}
       >
-        <Toolbar sx={{ gap: { xs: 1, md: 3 } }}>
+        <Toolbar
+          sx={{
+            gap: { xs: 0.5, md: 3 },
+            px: { xs: 1, sm: 2 },
+          }}
+        >
           {isMobile && (
             <IconButton
               aria-label="Open navigation menu"
@@ -165,6 +170,7 @@ export default function AppShell() {
               color: 'text.primary',
               textDecoration: 'none',
               fontFamily: 'Georgia, "Times New Roman", serif',
+              fontSize: { xs: '1rem', sm: '1.25rem' },
               fontWeight: 700,
               whiteSpace: 'nowrap',
               mr: 'auto',
@@ -178,6 +184,7 @@ export default function AppShell() {
             startIcon={!isMobile ? <AddRounded /> : undefined}
             aria-label="Add transaction"
             onClick={() => setAddDialogOpen(true)}
+            sx={{ minWidth: { xs: 40, sm: 64 }, px: { xs: 1, sm: 2 } }}
           >
             {isMobile ? <AddRounded /> : 'Add transaction'}
           </Button>
