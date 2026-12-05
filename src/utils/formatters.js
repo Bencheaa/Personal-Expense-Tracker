@@ -12,6 +12,12 @@ const dateFormatter = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'UTC',
 });
 
+const monthFormatter = new Intl.DateTimeFormat('en-GB', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
 export function formatCurrency(amount) {
   return currencyFormatter.format(amount);
 }
@@ -28,4 +34,8 @@ export function formatTransactionAmount(amount, type) {
 
 export function formatDate(date) {
   return dateFormatter.format(new Date(`${date}T00:00:00.000Z`));
+}
+
+export function formatMonth(month) {
+  return monthFormatter.format(new Date(`${month}-01T00:00:00.000Z`));
 }

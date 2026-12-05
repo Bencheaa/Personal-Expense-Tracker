@@ -31,6 +31,45 @@ export function calculateTotals(transactions) {
   };
 }
 
+export function sortTransactions(transactions) {
+  return [...transactions].sort((first, second) => {
+    return (
+      second.date.localeCompare(first.date) ||
+      (second.createdAt ?? '').localeCompare(first.createdAt ?? '')
+    );
+  });
+}
+
+export function getTransactionMonths(transactions) {
+  return [...new Set(transactions.map(({ date }) => date.slice(0, 7)))].sort(
+    (first, second) => second.localeCompare(first),
+  );
+}
+
+export function filterTransactions(transactions, filters) {
+  const search = filters.search.trim().toLowerCase();
+
+  const filtered = transactions.filter((transaction) => {
+    const matchesMonth =
+      filters.month === 'all' || transaction.date.startsWith(filters.month);
+    const matchesCategory =
+      filters.categoryId === 'all' ||
+      transaction.categoryId === filters.categoryId;
+    const matchesType =
+      filters.type === 'all' || transaction.type === filters.type;
+    const searchableText = `${transaction.title} ${transaction.notes}`.toLowerCase();
+
+    return (
+      matchesMonth &&
+      matchesCategory &&
+      matchesType &&
+      (!search || searchableText.includes(search))
+    );
+  });
+
+  return sortTransactions(filtered);
+}
+
 export function calculateExpenseCategories(transactions, categories, limit = 5) {
   const categoriesById = new Map(
     categories.map((category) => [category.id, category]),
@@ -86,13 +125,7 @@ export function getRecentTransactions(transactions, categories, limit = 5) {
     categories.map((category) => [category.id, category]),
   );
 
-  return [...transactions]
-    .sort((first, second) => {
-      return (
-        second.date.localeCompare(first.date) ||
-        (second.createdAt ?? '').localeCompare(first.createdAt ?? '')
-      );
-    })
+  return sortTransactions(transactions)
     .slice(0, limit)
     .map((transaction) => {
       const category = categoriesById.get(transaction.categoryId);
