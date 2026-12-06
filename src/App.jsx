@@ -7,6 +7,7 @@ import {
 } from '@mui/material';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import AppShell from './components/layout/AppShell.jsx';
+import ErrorBoundary from './components/common/ErrorBoundary.jsx';
 import { TransactionsProvider } from './context/TransactionsContext.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
@@ -25,32 +26,38 @@ export default function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <BrowserRouter>
-        <TransactionsProvider>
-          <Suspense
-            fallback={
-              <Box
-                role="status"
-                aria-label="Loading page"
-                sx={{ display: 'grid', minHeight: '40vh', placeItems: 'center' }}
-              >
-                <CircularProgress aria-label="Loading page" />
-              </Box>
-            }
-          >
-            <Routes>
-              <Route element={<AppShell />}>
-                <Route index element={<DashboardPage />} />
-                <Route path="transactions" element={<TransactionsPage />} />
-                <Route
-                  path="transactions/:id"
-                  element={<TransactionDetailPage />}
-                />
-                <Route path="summary" element={<MonthlySummaryPage />} />
-                <Route path="*" element={<NotFoundPage />} />
-              </Route>
-            </Routes>
-          </Suspense>
-        </TransactionsProvider>
+        <ErrorBoundary>
+          <TransactionsProvider>
+            <Suspense
+              fallback={
+                <Box
+                  role="status"
+                  aria-label="Loading page"
+                  sx={{
+                    display: 'grid',
+                    minHeight: '40vh',
+                    placeItems: 'center',
+                  }}
+                >
+                  <CircularProgress aria-label="Loading page" />
+                </Box>
+              }
+            >
+              <Routes>
+                <Route element={<AppShell />}>
+                  <Route index element={<DashboardPage />} />
+                  <Route path="transactions" element={<TransactionsPage />} />
+                  <Route
+                    path="transactions/:id"
+                    element={<TransactionDetailPage />}
+                  />
+                  <Route path="summary" element={<MonthlySummaryPage />} />
+                  <Route path="*" element={<NotFoundPage />} />
+                </Route>
+              </Routes>
+            </Suspense>
+          </TransactionsProvider>
+        </ErrorBoundary>
       </BrowserRouter>
     </ThemeProvider>
   );
