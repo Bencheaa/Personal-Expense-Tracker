@@ -11,10 +11,12 @@ import { TransactionsProvider } from './context/TransactionsContext.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
 import MonthlySummaryPage from './pages/MonthlySummaryPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
-import TransactionDetailPage from './pages/TransactionDetailPage.jsx';
 import theme from './theme.js';
 
 const TransactionsPage = lazy(() => import('./pages/TransactionsPage.jsx'));
+const TransactionDetailPage = lazy(
+  () => import('./pages/TransactionDetailPage.jsx'),
+);
 
 export default function App() {
   return (

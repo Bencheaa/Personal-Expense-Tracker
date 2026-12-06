@@ -5,11 +5,13 @@ export default function EmptyState({
   description,
   actionLabel,
   onAction,
+  titleComponent = 'h2',
+  titleVariant = 'h6',
 }) {
   return (
     <Paper component="section" elevation={0} sx={{ p: { xs: 2.5, md: 3 } }}>
       <Stack spacing={1.5} sx={{ alignItems: 'flex-start' }}>
-        <Typography component="h2" variant="h6">
+        <Typography component={titleComponent} variant={titleVariant}>
           {title}
         </Typography>
         <Typography color="text.secondary">{description}</Typography>
