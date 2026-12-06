@@ -231,10 +231,13 @@ Keep this section append-only. Record a decision here when implementation differ
 
 - Automated tests were removed at the user's request. The project brief requires a testing plan but does not require an automated test suite; planned behaviors will be checked manually during implementation.
 - CSV export was removed from the implemented scope at the user's request to keep the application focused on the core budgeting journey. It remains in the original proposal above as planning history, but is not part of the final application.
+- The final palette was updated to the user-provided black, charcoal blue, wine plum, burnt rose, and porcelain colors. Category accents now use colors from the same palette.
 
 ---
 
 ## 12. Completion evidence
+
+The screenshots below were captured before the palette update recorded in section 11; they show the responsive layout, not the current colors.
 
 ### Desktop screenshot (1440px)
 ![Desktop dashboard](./screenshots/dashboard-desktop.png)

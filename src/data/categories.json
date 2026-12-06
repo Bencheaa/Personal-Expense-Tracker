@@ -3,72 +3,72 @@
     "id": "salary",
     "name": "Salary & Stipend",
     "type": "income",
-    "color": "#285A3D"
+    "color": "#40434E"
   },
   {
     "id": "freelance",
     "name": "Freelance",
     "type": "income",
-    "color": "#325C8A"
+    "color": "#702632"
   },
   {
     "id": "gifts",
     "name": "Gifts",
     "type": "income",
-    "color": "#76508E"
+    "color": "#912F40"
   },
   {
     "id": "other-income",
     "name": "Other Income",
     "type": "income",
-    "color": "#52616B"
+    "color": "#080705"
   },
   {
     "id": "housing",
     "name": "Housing",
     "type": "expense",
-    "color": "#7B4B2A"
+    "color": "#702632"
   },
   {
     "id": "food",
     "name": "Groceries & Dining",
     "type": "expense",
-    "color": "#A1411E"
+    "color": "#912F40"
   },
   {
     "id": "transport",
     "name": "Transport",
     "type": "expense",
-    "color": "#315D72"
+    "color": "#40434E"
   },
   {
     "id": "utilities",
     "name": "Utilities",
     "type": "expense",
-    "color": "#805A20"
+    "color": "#080705"
   },
   {
     "id": "entertainment",
     "name": "Entertainment",
     "type": "expense",
-    "color": "#773E58"
+    "color": "#702632"
   },
   {
     "id": "health",
     "name": "Health",
     "type": "expense",
-    "color": "#276552"
+    "color": "#912F40"
   },
   {
     "id": "shopping",
     "name": "Shopping",
     "type": "expense",
-    "color": "#55528A"
+    "color": "#40434E"
   },
   {
     "id": "other-expense",
     "name": "Other Expense",
     "type": "expense",
-    "color": "#515A5F"
+    "color": "#080705"
   }
 ]

@@ -1,26 +1,46 @@
 import { createTheme } from '@mui/material/styles';
 
+const colors = {
+  black: '#080705',
+  charcoalBlue: '#40434E',
+  winePlum: '#702632',
+  burntRose: '#912F40',
+  porcelain: '#FFFEFA',
+};
+
 const theme = createTheme({
   palette: {
     mode: 'light',
     primary: {
-      main: '#A94F2B',
-      dark: '#78371F',
-      light: '#F3E2D9',
-      contrastText: '#FFFFFF',
+      main: colors.winePlum,
+      dark: colors.winePlum,
+      light: 'rgba(145, 47, 64, 0.12)',
+      contrastText: colors.porcelain,
     },
     secondary: {
-      main: '#315E4A',
+      main: colors.burntRose,
+      dark: colors.winePlum,
+      contrastText: colors.porcelain,
+    },
+    success: {
+      main: colors.charcoalBlue,
+      dark: colors.charcoalBlue,
+      contrastText: colors.porcelain,
+    },
+    error: {
+      main: colors.burntRose,
+      dark: colors.winePlum,
+      contrastText: colors.porcelain,
     },
     background: {
-      default: '#F7F4ED',
-      paper: '#FFFEFA',
+      default: colors.porcelain,
+      paper: colors.porcelain,
     },
     text: {
-      primary: '#24231F',
-      secondary: '#555148',
+      primary: colors.black,
+      secondary: colors.charcoalBlue,
     },
-    divider: '#E5DFD3',
+    divider: 'rgba(64, 67, 78, 0.18)',
   },
   shape: {
     borderRadius: 12,
@@ -47,7 +67,7 @@ const theme = createTheme({
     MuiPaper: {
       styleOverrides: {
         root: {
-          border: '1px solid #E5DFD3',
+          border: '1px solid rgba(64, 67, 78, 0.18)',
         },
       },
     },
