@@ -235,4 +235,14 @@ Keep this section append-only. Record a decision here when implementation differ
 ---
 
 ## 12. Completion evidence
-At completion, add or link desktop and mobile screenshots and briefly compare the final routes, user journey, visual layout, and implemented features against the plan above. Identify any deferred requirements or known limitations honestly. Evidence is pending implementation.
+
+### Desktop screenshot (1440px)
+![Desktop dashboard](./screenshots/dashboard-desktop.png)
+
+### Mobile screenshot (390px)
+![Mobile dashboard](./screenshots/dashboard-mobile.png)
+
+### Plan comparison
+The final application follows the planned budgeting journey: users can review their balance and spending, create and manage income or expense transactions, filter the ledger, and inspect monthly and category summaries. It has five routes: the dashboard, transaction ledger, transaction detail, monthly summary, and a not-found page. The responsive Material UI interface uses bundled starter data and browser `localStorage`, without a public API or custom backend.
+
+CSV export was deliberately removed, and an automated test suite was not included, as recorded above. Manual checks covered responsive layouts, keyboard navigation, validation, empty and storage-error states, and error recovery. The production build completes successfully. User data remains local to the browser and is lost if its local storage is cleared.
