@@ -1,7 +1,10 @@
 import { Box, LinearProgress, Paper, Stack, Typography } from '@mui/material';
 import { formatCurrency } from '../../utils/formatters.js';
 
-export default function CategoryBreakdownList({ categories }) {
+export default function CategoryBreakdownList({
+  categories,
+  title = 'Top spending categories',
+}) {
   return (
     <Paper
       component="section"
@@ -11,7 +14,7 @@ export default function CategoryBreakdownList({ categories }) {
     >
       <Stack spacing={2.5}>
         <Typography component="h2" id="category-breakdown-title" variant="h6">
-          Top spending categories
+          {title}
         </Typography>
         {categories.length === 0 ? (
           <Typography color="text.secondary">

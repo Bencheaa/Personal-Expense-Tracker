@@ -9,10 +9,12 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import AppShell from './components/layout/AppShell.jsx';
 import { TransactionsProvider } from './context/TransactionsContext.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
-import MonthlySummaryPage from './pages/MonthlySummaryPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import theme from './theme.js';
 
+const MonthlySummaryPage = lazy(
+  () => import('./pages/MonthlySummaryPage.jsx'),
+);
 const TransactionsPage = lazy(() => import('./pages/TransactionsPage.jsx'));
 const TransactionDetailPage = lazy(
   () => import('./pages/TransactionDetailPage.jsx'),

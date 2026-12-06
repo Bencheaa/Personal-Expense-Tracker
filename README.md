@@ -2,7 +2,7 @@
 
 A private, browser-based personal expense tracker for recording income and expenses and understanding monthly spending.
 
-The repository is being developed in small steps. The dashboard, transaction creation, filterable ledger, and transaction detail/edit/delete flows are implemented inside the responsive Material UI shell. Monthly summaries are still in progress.
+The repository is being developed in small steps. The dashboard, transaction creation, filterable ledger, transaction detail/edit/delete flows, monthly summaries, and demo-data reset are implemented inside the responsive Material UI shell.
 
 ## Setup
 
@@ -24,4 +24,4 @@ No external API or backend is used. Bundled categories and sample transactions a
 
 ## Known limitations
 
-Monthly summaries, CSV export, and demo-data reset will be implemented in later development steps. No environment variables are required.
+Records are stored only in this browser; clearing its local storage removes user-created data. No environment variables are required.

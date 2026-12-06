@@ -230,6 +230,7 @@ The sequence below is split into 13 bounded, reviewable checkpoints. They are in
 Keep this section append-only. Record a decision here when implementation differs materially from the initial idea, scope, data model, or interface plan, with a short reason.
 
 - Automated tests were removed at the user's request. The project brief requires a testing plan but does not require an automated test suite; planned behaviors will be checked manually during implementation.
+- CSV export was removed from the implemented scope at the user's request to keep the application focused on the core budgeting journey. It remains in the original proposal above as planning history, but is not part of the final application.
 
 ---
 
