@@ -211,8 +211,9 @@ export default function AppShell() {
       >
         {storageError && (
           <Alert severity="warning" sx={{ mb: 3 }}>
-            Could not save transaction data to this browser. Changes are only
-            available for this session. {storageError.message}
+            This browser is not letting the app save data (storage may be
+            blocked or full). You can keep working, but changes will be lost
+            when you close this tab.
           </Alert>
         )}
         <Outlet />

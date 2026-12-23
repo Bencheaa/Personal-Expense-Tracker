@@ -1,5 +1,10 @@
+import { sanitizeTransactions } from '../utils/validation.js';
+
 export const TRANSACTIONS_STORAGE_KEY = 'punguta_transactions';
 export const INITIALIZED_STORAGE_KEY = 'punguta_initialized';
+
+const UNREADABLE_LEDGER_WARNING =
+  'Your saved ledger could not be read, so the app started with an empty one.';
 
 export function readJson(key) {
   try {
@@ -47,23 +52,36 @@ export function initializeTransactions(seedTransactions) {
   }
 
   const storedTransactions = readJson(TRANSACTIONS_STORAGE_KEY);
+  if (storedTransactions.error instanceof SyntaxError) {
+    return {
+      transactions: [],
+      error: null,
+      warning: UNREADABLE_LEDGER_WARNING,
+    };
+  }
+
   if (storedTransactions.error) {
     return { transactions: [], error: storedTransactions.error };
   }
 
-  if (!storedTransactions.exists) {
+  if (!storedTransactions.exists || !Array.isArray(storedTransactions.value)) {
     return {
       transactions: [],
-      error: new Error('Initialized transaction data is missing from localStorage.'),
+      error: null,
+      warning: UNREADABLE_LEDGER_WARNING,
     };
   }
 
-  if (!Array.isArray(storedTransactions.value)) {
-    return {
-      transactions: [],
-      error: new TypeError('Stored transactions must be an array.'),
-    };
-  }
+  const { transactions, skipped } = sanitizeTransactions(
+    storedTransactions.value,
+  );
 
-  return { transactions: storedTransactions.value, error: null };
+  return {
+    transactions,
+    error: null,
+    warning:
+      skipped > 0
+        ? `${skipped} saved ${skipped === 1 ? 'transaction was' : 'transactions were'} damaged and could not be loaded.`
+        : null,
+  };
 }

@@ -48,3 +48,50 @@ export function validateTransaction(values) {
 
   return errors;
 }
+
+export function isValidStoredTransaction(transaction) {
+  if (
+    !transaction ||
+    typeof transaction !== 'object' ||
+    Array.isArray(transaction)
+  ) {
+    return false;
+  }
+
+  const { id, title, amount, notes = '', createdAt } = transaction;
+  if (typeof id !== 'string' || id.trim() === '') {
+    return false;
+  }
+  if (typeof title !== 'string' || typeof notes !== 'string') {
+    return false;
+  }
+  if (typeof amount !== 'number' || !Number.isFinite(amount)) {
+    return false;
+  }
+  if (createdAt !== undefined && typeof createdAt !== 'string') {
+    return false;
+  }
+
+  const errors = validateTransaction({
+    ...transaction,
+    notes,
+    amount: String(amount),
+  });
+  return Object.keys(errors).length === 0;
+}
+
+export function sanitizeTransactions(transactions) {
+  const seenIds = new Set();
+  const valid = [];
+
+  for (const transaction of transactions) {
+    if (!isValidStoredTransaction(transaction) || seenIds.has(transaction.id)) {
+      continue;
+    }
+
+    seenIds.add(transaction.id);
+    valid.push({ ...transaction, notes: transaction.notes ?? '' });
+  }
+
+  return { transactions: valid, skipped: transactions.length - valid.length };
+}

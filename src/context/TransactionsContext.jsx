@@ -45,6 +45,13 @@ export function TransactionsProvider({ children }) {
       transactions: result.transactions,
       error: result.error,
     });
+
+    if (result.warning) {
+      dispatch({
+        type: TRANSACTION_ACTIONS.SHOW_TOAST,
+        toast: { message: result.warning, severity: 'warning' },
+      });
+    }
   }, []);
 
   useEffect(() => {
