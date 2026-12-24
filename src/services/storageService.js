@@ -33,6 +33,16 @@ export function writeJson(key, value) {
   }
 }
 
+export function clearStoredLedger() {
+  try {
+    window.localStorage.removeItem(TRANSACTIONS_STORAGE_KEY);
+    window.localStorage.removeItem(INITIALIZED_STORAGE_KEY);
+    return { error: null };
+  } catch (error) {
+    return { error };
+  }
+}
+
 export function initializeTransactions(seedTransactions) {
   const seed = seedTransactions.map((transaction) => ({ ...transaction }));
   const initialized = readJson(INITIALIZED_STORAGE_KEY);
