@@ -216,7 +216,7 @@ export default function AppShell() {
             when you close this tab.
           </Alert>
         )}
-        <Outlet />
+        <Outlet context={{ openAddDialog: () => setAddDialogOpen(true) }} />
       </Container>
       <Dialog
         open={addDialogOpen}

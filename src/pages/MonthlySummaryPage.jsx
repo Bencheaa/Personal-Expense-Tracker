@@ -8,7 +8,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
+import { useOutletContext } from 'react-router-dom';
 import CategoryBreakdownList from '../components/analytics/CategoryBreakdownList.jsx';
 import StatCard from '../components/analytics/StatCard.jsx';
 import ConfirmDialog from '../components/common/ConfirmDialog.jsx';
@@ -27,7 +27,7 @@ import {
 } from '../utils/formatters.js';
 
 export default function MonthlySummaryPage() {
-  const navigate = useNavigate();
+  const { openAddDialog } = useOutletContext();
   const {
     transactions,
     isLoading,
@@ -117,8 +117,8 @@ export default function MonthlySummaryPage() {
         <EmptyState
           title="No transactions to summarize"
           description="Add transactions to see a monthly breakdown of your income and spending."
-          actionLabel="View transactions"
-          onAction={() => navigate('/transactions')}
+          actionLabel="Add transaction"
+          onAction={openAddDialog}
         />
       ) : (
         <>

@@ -1,5 +1,7 @@
-import { Box, CircularProgress, Paper, Stack, Typography } from '@mui/material';
+import { Box, CircularProgress, Stack, Typography } from '@mui/material';
+import { useOutletContext } from 'react-router-dom';
 import StatCard from '../components/analytics/StatCard.jsx';
+import EmptyState from '../components/common/EmptyState.jsx';
 import CategoryBreakdownList from '../components/analytics/CategoryBreakdownList.jsx';
 import RecentTransactionsList from '../components/analytics/RecentTransactionsList.jsx';
 import { useTransactions } from '../context/TransactionsContext.jsx';
@@ -15,7 +17,9 @@ import {
 } from '../utils/formatters.js';
 
 export default function DashboardPage() {
-  const { transactions, isLoading } = useTransactions();
+  const { transactions, isLoading, resetDemoData, showToast } =
+    useTransactions();
+  const { openAddDialog } = useOutletContext();
 
   if (isLoading) {
     return (
@@ -83,14 +87,17 @@ export default function DashboardPage() {
         />
       </Box>
       {transactions.length === 0 && (
-        <Paper component="section" elevation={0} sx={{ p: { xs: 2.5, md: 3 } }}>
-          <Typography component="h2" variant="h6">
-            No transactions yet
-          </Typography>
-          <Typography color="text.secondary" sx={{ mt: 1 }}>
-            Use Add transaction in the top bar to start your ledger.
-          </Typography>
-        </Paper>
+        <EmptyState
+          title="Your ledger is empty"
+          description="Record your first income or expense to see your balance and spending here. Or load the demo data to explore the app first."
+          actionLabel="Add your first transaction"
+          onAction={openAddDialog}
+          secondaryActionLabel="Load demo data"
+          onSecondaryAction={() => {
+            resetDemoData();
+            showToast('Demo data loaded.');
+          }}
+        />
       )}
       <Box
         sx={{

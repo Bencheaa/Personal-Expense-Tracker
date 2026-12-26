@@ -5,6 +5,7 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
+import { useOutletContext } from 'react-router-dom';
 import EmptyState from '../components/common/EmptyState.jsx';
 import TransactionFilters from '../components/transactions/TransactionFilters.jsx';
 import TransactionTable from '../components/transactions/TransactionTable.jsx';
@@ -21,6 +22,7 @@ const initialFilters = {
 
 export default function TransactionsPage() {
   const { transactions, isLoading } = useTransactions();
+  const { openAddDialog } = useOutletContext();
   const [filters, setFilters] = useState(initialFilters);
 
   if (isLoading) {
@@ -86,7 +88,9 @@ export default function TransactionsPage() {
       {transactions.length === 0 ? (
         <EmptyState
           title="No transactions yet"
-          description="Use Add transaction in the top bar to start your ledger."
+          description="Every income and expense you record will be listed here."
+          actionLabel="Add transaction"
+          onAction={openAddDialog}
         />
       ) : filteredTransactions.length === 0 ? (
         <EmptyState
