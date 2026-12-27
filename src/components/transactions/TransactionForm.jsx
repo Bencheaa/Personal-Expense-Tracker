@@ -1,7 +1,18 @@
 import { useState } from 'react';
-import { Alert, Box, Button, MenuItem, Stack, TextField } from '@mui/material';
+import {
+  Alert,
+  Box,
+  Button,
+  InputAdornment,
+  MenuItem,
+  Stack,
+  TextField,
+} from '@mui/material';
 import categories from '../../data/categories.json';
-import { validateTransaction } from '../../utils/validation.js';
+import {
+  normalizeAmount,
+  validateTransaction,
+} from '../../utils/validation.js';
 
 function getToday() {
   const today = new Date();
@@ -76,7 +87,7 @@ export default function TransactionForm({
     onSubmit({
       ...values,
       title: values.title.trim(),
-      amount: Number(values.amount),
+      amount: Number(normalizeAmount(values.amount)),
       notes: values.notes.trim(),
     });
   };
@@ -121,13 +132,18 @@ export default function TransactionForm({
             fullWidth
             label="Amount"
             name="amount"
-            type="number"
             value={values.amount}
+            placeholder="0.00"
             onChange={handleChange}
             error={Boolean(errors.amount)}
             helperText={errors.amount || ' '}
             slotProps={{
-              htmlInput: { min: '0.01', max: '1000000', step: '0.01' },
+              htmlInput: { inputMode: 'decimal', autoComplete: 'off' },
+              input: {
+                endAdornment: (
+                  <InputAdornment position="end">RON</InputAdornment>
+                ),
+              },
             }}
           />
         </Stack>

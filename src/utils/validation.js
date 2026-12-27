@@ -9,10 +9,17 @@ function isValidCalendarDate(value) {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
+export function normalizeAmount(value) {
+  return String(value ?? '')
+    .trim()
+    .replace(/\s+/g, '')
+    .replace(',', '.');
+}
+
 export function validateTransaction(values) {
   const errors = {};
   const title = String(values.title ?? '').trim();
-  const amount = String(values.amount ?? '').trim();
+  const amount = normalizeAmount(values.amount);
   const notes = String(values.notes ?? '').trim();
 
   if (title.length < 2 || title.length > 60) {
@@ -22,7 +29,7 @@ export function validateTransaction(values) {
   if (!amount) {
     errors.amount = 'Enter an amount.';
   } else if (!/^\d+(\.\d{1,2})?$/.test(amount)) {
-    errors.amount = 'Use a number with no more than two decimal places.';
+    errors.amount = 'Enter a number like 25 or 12.50 (up to two decimals).';
   } else if (Number(amount) <= 0 || Number(amount) > 1000000) {
     errors.amount = 'Amount must be greater than 0 and no more than 1,000,000.';
   }
