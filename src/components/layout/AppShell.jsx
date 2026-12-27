@@ -242,8 +242,9 @@ export default function AppShell() {
         </DialogContent>
       </Dialog>
       <Snackbar
+        key={toast?.id}
         open={Boolean(toast)}
-        autoHideDuration={5000}
+        autoHideDuration={toast?.action ? 8000 : 5000}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         onClose={(_, reason) => {
           if (reason !== 'clickaway') {
@@ -256,7 +257,21 @@ export default function AppShell() {
             severity={toast.severity}
             variant="filled"
             onClose={clearToast}
-            sx={{ width: '100%' }}
+            action={
+              toast.action ? (
+                <Button
+                  color="inherit"
+                  size="small"
+                  onClick={() => {
+                    clearToast();
+                    toast.action.onAction();
+                  }}
+                >
+                  {toast.action.label}
+                </Button>
+              ) : undefined
+            }
+            sx={{ width: '100%', alignItems: 'center' }}
           >
             {toast.message}
           </Alert>

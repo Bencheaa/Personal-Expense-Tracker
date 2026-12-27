@@ -47,6 +47,7 @@ export default function TransactionDetailPage() {
   const {
     transactions,
     isLoading,
+    addTransaction,
     updateTransaction,
     deleteTransaction,
     showToast,
@@ -96,7 +97,14 @@ export default function TransactionDetailPage() {
   const handleDelete = () => {
     deleteTransaction(id);
     setIsDeleteDialogOpen(false);
-    showToast('Transaction deleted.');
+    const deleted = transaction;
+    showToast('Transaction deleted.', 'success', {
+      label: 'Undo',
+      onAction: () => {
+        addTransaction(deleted);
+        showToast('Transaction restored.');
+      },
+    });
     navigate('/transactions', { replace: true });
   };
 

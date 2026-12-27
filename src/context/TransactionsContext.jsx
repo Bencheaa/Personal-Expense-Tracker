@@ -90,12 +90,15 @@ export function TransactionsProvider({ children }) {
     });
   }, []);
 
-  const showToast = useCallback((message, severity = 'success') => {
-    dispatch({
-      type: TRANSACTION_ACTIONS.SHOW_TOAST,
-      toast: { message, severity },
-    });
-  }, []);
+  const showToast = useCallback(
+    (message, severity = 'success', action = null) => {
+      dispatch({
+        type: TRANSACTION_ACTIONS.SHOW_TOAST,
+        toast: { id: Date.now(), message, severity, action },
+      });
+    },
+    [],
+  );
 
   const clearToast = useCallback(() => {
     dispatch({ type: TRANSACTION_ACTIONS.CLEAR_TOAST });
