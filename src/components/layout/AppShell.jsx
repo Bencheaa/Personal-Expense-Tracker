@@ -2,6 +2,7 @@ import { lazy, Suspense, useState } from 'react';
 import {
   AddRounded,
   BarChartRounded,
+  BackupRounded,
   DashboardRounded,
   MenuRounded,
   ReceiptLongRounded,
@@ -39,6 +40,7 @@ const navigation = [
   { label: 'Dashboard', to: '/', Icon: DashboardRounded },
   { label: 'Transactions', to: '/transactions', Icon: ReceiptLongRounded },
   { label: 'Monthly summary', to: '/summary', Icon: BarChartRounded },
+  { label: 'Your data', to: '/data', Icon: BackupRounded },
 ];
 
 function isCurrentRoute(pathname, to) {

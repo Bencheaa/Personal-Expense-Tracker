@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   Box,
-  Button,
   CircularProgress,
   MenuItem,
   Stack,
@@ -11,7 +10,6 @@ import {
 import { useOutletContext } from 'react-router-dom';
 import CategoryBreakdownList from '../components/analytics/CategoryBreakdownList.jsx';
 import StatCard from '../components/analytics/StatCard.jsx';
-import ConfirmDialog from '../components/common/ConfirmDialog.jsx';
 import EmptyState from '../components/common/EmptyState.jsx';
 import { useTransactions } from '../context/TransactionsContext.jsx';
 import categories from '../data/categories.json';
@@ -28,14 +26,8 @@ import {
 
 export default function MonthlySummaryPage() {
   const { openAddDialog } = useOutletContext();
-  const {
-    transactions,
-    isLoading,
-    resetDemoData,
-    showToast,
-  } = useTransactions();
+  const { transactions, isLoading } = useTransactions();
   const [selectedMonth, setSelectedMonth] = useState('');
-  const [isResetDialogOpen, setIsResetDialogOpen] = useState(false);
 
   if (isLoading) {
     return (
@@ -62,12 +54,6 @@ export default function MonthlySummaryPage() {
     categories,
     categories.filter((category) => category.type === 'expense').length,
   );
-
-  const handleReset = () => {
-    resetDemoData();
-    setIsResetDialogOpen(false);
-    showToast('Demo data restored.');
-  };
 
   return (
     <Stack spacing={3}>
@@ -105,13 +91,6 @@ export default function MonthlySummaryPage() {
             ))}
           </TextField>
         )}
-        <Button
-          variant="outlined"
-          onClick={() => setIsResetDialogOpen(true)}
-          sx={{ alignSelf: { xs: 'stretch', sm: 'auto' } }}
-        >
-          Reset demo data
-        </Button>
       </Box>
       {transactions.length === 0 ? (
         <EmptyState
@@ -158,14 +137,6 @@ export default function MonthlySummaryPage() {
           />
         </>
       )}
-      <ConfirmDialog
-        open={isResetDialogOpen}
-        title="Reset demo data?"
-        description="This replaces your current local ledger with the bundled sample transactions. This action cannot be undone."
-        confirmLabel="Reset demo data"
-        onClose={() => setIsResetDialogOpen(false)}
-        onConfirm={handleReset}
-      />
     </Stack>
   );
 }

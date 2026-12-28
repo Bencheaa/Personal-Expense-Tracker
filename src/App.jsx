@@ -13,6 +13,7 @@ import DashboardPage from './pages/DashboardPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import theme from './theme.js';
 
+const DataPage = lazy(() => import('./pages/DataPage.jsx'));
 const MonthlySummaryPage = lazy(
   () => import('./pages/MonthlySummaryPage.jsx'),
 );
@@ -52,6 +53,7 @@ export default function App() {
                     element={<TransactionDetailPage />}
                   />
                   <Route path="summary" element={<MonthlySummaryPage />} />
+                  <Route path="data" element={<DataPage />} />
                   <Route path="*" element={<NotFoundPage />} />
                 </Route>
               </Routes>

@@ -90,6 +90,10 @@ export function TransactionsProvider({ children }) {
     });
   }, []);
 
+  const replaceTransactions = useCallback((transactions) => {
+    dispatch({ type: TRANSACTION_ACTIONS.RESET, transactions });
+  }, []);
+
   const showToast = useCallback(
     (message, severity = 'success', action = null) => {
       dispatch({
@@ -111,6 +115,7 @@ export function TransactionsProvider({ children }) {
       updateTransaction,
       deleteTransaction,
       resetDemoData,
+      replaceTransactions,
       showToast,
       clearToast,
     }),
@@ -120,6 +125,7 @@ export function TransactionsProvider({ children }) {
       updateTransaction,
       deleteTransaction,
       resetDemoData,
+      replaceTransactions,
       showToast,
       clearToast,
     ],
