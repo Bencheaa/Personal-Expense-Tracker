@@ -6,6 +6,7 @@ export const TRANSACTION_ACTIONS = Object.freeze({
   RESET: 'RESET_DEMO_DATA',
   SET_STORAGE_ERROR: 'SET_STORAGE_ERROR',
   SHOW_TOAST: 'SHOW_TOAST',
+  SYNC: 'SYNC_TRANSACTIONS',
   UPDATE: 'UPDATE_TRANSACTION',
 });
 
@@ -66,6 +67,9 @@ export function transactionsReducer(state, action) {
         transactions: action.transactions.map((transaction) => ({ ...transaction })),
         storageError: null,
       };
+
+    case TRANSACTION_ACTIONS.SYNC:
+      return { ...state, transactions: action.transactions };
 
     case TRANSACTION_ACTIONS.SET_STORAGE_ERROR:
       return { ...state, storageError: action.error };

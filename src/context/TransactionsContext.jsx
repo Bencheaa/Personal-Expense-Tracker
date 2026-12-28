@@ -18,6 +18,7 @@ import {
   TRANSACTION_ACTIONS,
   transactionsReducer,
 } from './transactionsReducer.js';
+import { sanitizeTransactions } from '../utils/validation.js';
 
 const TransactionsContext = createContext(null);
 
@@ -26,12 +27,23 @@ export function TransactionsProvider({ children }) {
     transactionsReducer,
     initialTransactionsState,
   );
-  const { setValue: persistTransactions } = useLocalStorage(
+  const skipNextPersist = useRef(true);
+  const handleExternalChange = useCallback((result) => {
+    if (result.error || !result.exists || !Array.isArray(result.value)) {
+      return;
+    }
+
+    skipNextPersist.current = true;
+    dispatch({
+      type: TRANSACTION_ACTIONS.SYNC,
+      transactions: sanitizeTransactions(result.value).transactions,
+    });
+  }, []);
+  const persistTransactions = useLocalStorage(
     TRANSACTIONS_STORAGE_KEY,
-    seedTransactions,
+    handleExternalChange,
   );
   const initializationStarted = useRef(false);
-  const initialPersistenceSkipped = useRef(false);
 
   useEffect(() => {
     if (initializationStarted.current) {
@@ -59,8 +71,8 @@ export function TransactionsProvider({ children }) {
       return;
     }
 
-    if (!initialPersistenceSkipped.current) {
-      initialPersistenceSkipped.current = true;
+    if (skipNextPersist.current) {
+      skipNextPersist.current = false;
       return;
     }
 

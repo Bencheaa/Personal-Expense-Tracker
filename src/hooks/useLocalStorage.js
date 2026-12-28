@@ -1,37 +1,32 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { readJson, writeJson } from '../services/storageService.js';
 
-export default function useLocalStorage(key, initialValue) {
-  const initialValueRef = useRef(initialValue);
-  const valueRef = useRef(initialValue);
-  const [state, setState] = useState({
-    value: initialValue,
-    isLoading: true,
-    error: null,
+/**
+ * Writes JSON values to one localStorage key and reports changes that other
+ * tabs make to the same key.
+ */
+export default function useLocalStorage(key, onExternalChange) {
+  const onExternalChangeRef = useRef(onExternalChange);
+
+  useEffect(() => {
+    onExternalChangeRef.current = onExternalChange;
   });
 
   useEffect(() => {
-    const result = readJson(key);
-    const value =
-      result.error || !result.exists ? initialValueRef.current : result.value;
-    valueRef.current = value;
-    setState({ value, isLoading: false, error: result.error });
+    const handleStorage = (event) => {
+      if (event.storageArea !== window.localStorage) {
+        return;
+      }
+      if (event.key !== null && event.key !== key) {
+        return;
+      }
+
+      onExternalChangeRef.current?.(readJson(key));
+    };
+
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
   }, [key]);
 
-  const setValue = useCallback(
-    (nextValueOrUpdater) => {
-      const value =
-        typeof nextValueOrUpdater === 'function'
-          ? nextValueOrUpdater(valueRef.current)
-          : nextValueOrUpdater;
-      valueRef.current = value;
-
-      const result = writeJson(key, value);
-      setState({ value, isLoading: false, error: result.error });
-      return result;
-    },
-    [key],
-  );
-
-  return { ...state, setValue };
+  return useCallback((value) => writeJson(key, value), [key]);
 }
