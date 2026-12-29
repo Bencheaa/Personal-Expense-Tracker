@@ -23,8 +23,10 @@ import {
   formatMonth,
   formatSignedCurrency,
 } from '../utils/formatters.js';
+import usePageTitle from '../hooks/usePageTitle.js';
 
 export default function MonthlySummaryPage() {
+  usePageTitle('Monthly summary');
   const { openAddDialog } = useOutletContext();
   const { transactions, isLoading } = useTransactions();
   const [selectedMonth, setSelectedMonth] = useState('');

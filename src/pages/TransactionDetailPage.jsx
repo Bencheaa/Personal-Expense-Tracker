@@ -23,6 +23,7 @@ import {
   formatDate,
   formatTransactionAmount,
 } from '../utils/formatters.js';
+import usePageTitle from '../hooks/usePageTitle.js';
 
 const TransactionForm = lazy(
   () => import('../components/transactions/TransactionForm.jsx'),
@@ -54,6 +55,8 @@ export default function TransactionDetailPage() {
   } = useTransactions();
   const [isEditing, setIsEditing] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const currentTitle = transactions.find((item) => item.id === id)?.title;
+  usePageTitle(currentTitle ?? 'Transaction');
 
   if (isLoading) {
     return (

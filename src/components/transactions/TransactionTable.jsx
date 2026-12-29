@@ -1,6 +1,7 @@
 import {
   Box,
   Card,
+  CardActionArea,
   CardContent,
   Chip,
   Link as MuiLink,
@@ -94,43 +95,50 @@ function MobileCards({ transactions }) {
     <Stack spacing={1.5}>
       {transactions.map((transaction) => (
         <Card key={transaction.id} component="article" elevation={0}>
-          <CardContent>
-            <Stack spacing={1.5}>
-              <Stack
-                direction="row"
-                spacing={1}
-                sx={{
-                  alignItems: 'flex-start',
-                  justifyContent: 'space-between',
-                }}
-              >
-                <MuiLink
-                  component={RouterLink}
-                  to={`/transactions/${transaction.id}`}
-                  underline="hover"
-                  fontWeight={700}
-                  sx={{ minWidth: 0, overflowWrap: 'anywhere' }}
+          <CardActionArea
+            component={RouterLink}
+            to={`/transactions/${transaction.id}`}
+            aria-label={`${transaction.title}, ${formatTransactionAmount(
+              transaction.amount,
+              transaction.type,
+            )}, ${formatDate(transaction.date)}`}
+          >
+            <CardContent>
+              <Stack spacing={1.5}>
+                <Stack
+                  direction="row"
+                  spacing={1}
+                  sx={{
+                    alignItems: 'flex-start',
+                    justifyContent: 'space-between',
+                  }}
                 >
-                  {transaction.title}
-                </MuiLink>
-                <TransactionAmount transaction={transaction} />
+                  <Typography
+                    fontWeight={700}
+                    color="primary"
+                    sx={{ minWidth: 0, overflowWrap: 'anywhere' }}
+                  >
+                    {transaction.title}
+                  </Typography>
+                  <TransactionAmount transaction={transaction} />
+                </Stack>
+                <Stack
+                  direction="row"
+                  spacing={1}
+                  sx={{
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  <Typography variant="body2" color="text.secondary">
+                    {transaction.categoryName} - {formatDate(transaction.date)}
+                  </Typography>
+                  <TypeChip type={transaction.type} />
+                </Stack>
               </Stack>
-              <Stack
-                direction="row"
-                spacing={1}
-                sx={{
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  flexWrap: 'wrap',
-                }}
-              >
-                <Typography variant="body2" color="text.secondary">
-                  {transaction.categoryName} - {formatDate(transaction.date)}
-                </Typography>
-                <TypeChip type={transaction.type} />
-              </Stack>
-            </Stack>
-          </CardContent>
+            </CardContent>
+          </CardActionArea>
         </Card>
       ))}
     </Stack>

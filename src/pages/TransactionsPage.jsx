@@ -11,7 +11,12 @@ import TransactionFilters from '../components/transactions/TransactionFilters.js
 import TransactionTable from '../components/transactions/TransactionTable.jsx';
 import { useTransactions } from '../context/TransactionsContext.jsx';
 import categories from '../data/categories.json';
-import { filterTransactions } from '../utils/calculations.js';
+import {
+  calculateTotals,
+  filterTransactions,
+} from '../utils/calculations.js';
+import { formatCurrency } from '../utils/formatters.js';
+import usePageTitle from '../hooks/usePageTitle.js';
 
 const initialFilters = {
   month: 'all',
@@ -21,6 +26,7 @@ const initialFilters = {
 };
 
 export default function TransactionsPage() {
+  usePageTitle('Transactions');
   const { transactions, isLoading } = useTransactions();
   const { openAddDialog } = useOutletContext();
   const [filters, setFilters] = useState(initialFilters);
@@ -60,6 +66,8 @@ export default function TransactionsPage() {
     filters.type !== 'all' ||
     filters.search.trim() !== '';
 
+  const filteredTotals = calculateTotals(filteredTransactions);
+
   const clearFilters = () => setFilters(initialFilters);
 
   return (
@@ -84,6 +92,8 @@ export default function TransactionsPage() {
       <Typography role="status" aria-live="polite" color="text.secondary">
         Showing {filteredTransactions.length} of {transactions.length}{' '}
         transactions
+        {filteredTransactions.length > 0 &&
+          ` · Income ${formatCurrency(filteredTotals.income)} · Expenses ${formatCurrency(filteredTotals.expenses)}`}
       </Typography>
       {transactions.length === 0 ? (
         <EmptyState

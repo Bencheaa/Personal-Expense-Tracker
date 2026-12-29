@@ -22,6 +22,7 @@ import {
   MAX_BACKUP_FILE_BYTES,
   parseBackup,
 } from '../services/backupService.js';
+import usePageTitle from '../hooks/usePageTitle.js';
 
 const dateTimeFormatter = new Intl.DateTimeFormat('en-GB', {
   day: '2-digit',
@@ -46,6 +47,7 @@ function Section({ title, description, children }) {
 }
 
 export default function DataPage() {
+  usePageTitle('Your data');
   const {
     transactions,
     isLoading,

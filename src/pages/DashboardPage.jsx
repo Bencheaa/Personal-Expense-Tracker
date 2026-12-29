@@ -15,8 +15,10 @@ import {
   formatCurrency,
   formatSignedCurrency,
 } from '../utils/formatters.js';
+import usePageTitle from '../hooks/usePageTitle.js';
 
 export default function DashboardPage() {
+  usePageTitle('Dashboard');
   const { transactions, isLoading, resetDemoData, showToast } =
     useTransactions();
   const { openAddDialog } = useOutletContext();

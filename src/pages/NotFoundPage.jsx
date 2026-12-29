@@ -1,7 +1,9 @@
 import { Button, Stack, Typography } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
+import usePageTitle from '../hooks/usePageTitle.js';
 
 export default function NotFoundPage() {
+  usePageTitle('Page not found');
   return (
     <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
       <Typography variant="overline" color="primary.dark" fontWeight={700}>
