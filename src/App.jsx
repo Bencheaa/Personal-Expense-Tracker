@@ -22,11 +22,13 @@ const TransactionDetailPage = lazy(
   () => import('./pages/TransactionDetailPage.jsx'),
 );
 
+const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+
 export default function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <BrowserRouter>
+      <BrowserRouter basename={routerBasename}>
         <ErrorBoundary>
           <TransactionsProvider>
             <Suspense
